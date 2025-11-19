@@ -1,4 +1,4 @@
-import { useReducer } from "react";
+import { useEffect, useReducer } from "react";
 import { MenuItem } from "./components/MenuItem";
 import { OrderContents } from "./components/OrderContents";
 import { OrderTotal } from "./components/OrderTotal";
@@ -8,6 +8,10 @@ import { initialState, orderReducer } from "./reducers/order-reducer";
 
 function App() {
   const [state, dispatch] = useReducer(orderReducer, initialState);
+
+  useEffect(() => {
+    localStorage.setItem("order", JSON.stringify(state.order));
+  }, [state]);
   return (
     <>
       <header className="bg-emerald-600 py-5">

@@ -11,7 +11,9 @@ export type OrderState = {
   tip: number;
 };
 export const initialState: OrderState = {
-  order: [],
+  order: localStorage.getItem("order")
+    ? JSON.parse(localStorage.getItem("order") || "[]")
+    : [],
   tip: 0,
 };
 
